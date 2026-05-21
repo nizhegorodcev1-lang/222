@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Рядки</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../twoCols.css">
+    <script src="../func.js"></script>
+</head>
+<body style="height: 100%;">
+<header>
+    <h1><a href="../index.html"><img src="../images/python.svg" width="48" style="vertical-align: middle; padding-right: 15px; padding-bottom: 5px;">Python</a></h1>
+</header>
+<div id="sidebar">
+    <ul class="navigation">
+        <li style="padding-left: 40px"><a onclick="checkLink('base', 0)" href="../base/base.html">Базові поняття програмування</a></li>
+        <li class="chapters">
+            <a  href="#ch1" onclick="view('ch1'); return false">Лінійні програми</a>
+            <ul id="ch1" style="display: none">
+                <li><a onclick="checkLink('ch1', 0)" href="../1/1.html">Перша програма на Python</a></li>
+                <li><a onclick="checkLink('ch1', 1)" href="../1/2.html">Синтаксис</a></li>
+                <li><a onclick="checkLink('ch1', 2)" href="../1/3.html">Основні найпростіші команди</a></li>
+                <li><a onclick="checkLink('ch1', 3)" href="../1/4.html">Числові типи даних</a></li>
+                <li><a onclick="checkLink('ch1', 4)" href="../1/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch2" onclick="view('ch2'); return false">Розгалужені програми</a>
+            <ul id="ch2" style="display: none">
+                <li><a onclick="checkLink('ch2', 0)" href="../2/1.html">Основи алгебри висловлень</a></li>
+                <li><a onclick="checkLink('ch2', 1)" href="../2/2.html">Умови</a></li>
+                <li><a onclick="checkLink('ch2', 2)" href="../2/3.html">Розгалуження</a></li>
+                <li><a onclick="checkLink('ch2', 3)" href="../2/4.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch3" onclick="view('ch3'); return false">Циклічні програми</a>
+            <ul id="ch3" style="display: none">
+                <li><a onclick="checkLink('ch3', 0)" href="../3/1.html">Цикл з умовою продовження</a></li>
+                <li><a onclick="checkLink('ch3', 1)" href="../3/2.html">Цикл по колекції</a></li>
+                <li><a onclick="checkLink('ch3', 2)" href="../3/3.html">Переривання та продовження циклів</a></li>
+                <li><a onclick="checkLink('ch3', 3)" href="../3/4.html">Рекурентні співвідношення</a></li>
+                <li><a onclick="checkLink('ch3', 4)" href="../3/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch4" onclick="view('ch4'); return false">Списки та кортежі</a>
+            <ul id="ch4" style="display: none">
+                <li><a onclick="checkLink('ch4', 0)" href="../4/1.html">Списки</a></li>
+                <li><a onclick="checkLink('ch4', 1)" href="../4/2.html">Кортежі</a></li>
+                <li><a onclick="checkLink('ch4', 2)" href="../4/3.html">Пакування колекцій</a></li>
+                <li><a onclick="checkLink('ch4', 3)" href="../4/4.html">Генератор-вирази для послідовностей</a></li>
+                <li><a onclick="checkLink('ch4', 4)" href="../4/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch5" onclick="view('ch5'); return false">Символи та рядки</a>
+            <ul id="ch5" style="display: none">
+                <li><a onclick="checkLink('ch5', 0)" href="../5/1.html">Символи та таблиці кодування</a></li>
+                <li><a onclick="checkLink('ch5', 1)" href="../5/2.html">Рядки</a></li>
+                <li><a onclick="checkLink('ch5', 2)" href="../5/3.html">Форматування рядків</a></li>
+                <li><a onclick="checkLink('ch5', 3)" href="../5/4.html">Задачі</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<div id="content">
+    <h2>Рядки</h2>
+    <div class="term">
+        <b>Рядок</b> – це послідовність символів
+    </div>
+    <p>Рядки у Python належать до незмінюваних (immutable) типів.</p>
+    <p>Аналогічно до символів, щоб відрізняти літерали рядків від ідентифікаторів,
+        цифр та інших символьних знаків рядкові літерали (тобто послідовність
+        символів) оточують одним з таких способів:
+        <ul>
+            <li>апострофами або подвійними лапками для рядків, що
+                розташовуються у одному фізичному рядку;</li>
+            <li>потрійними апострофами або потрійними подвійними лапками для
+                рядків, що розташовуються у кількох фізичних рядках.</li>
+        </ul>
+    </p>
+    <div class="code">
+        'Рядок-літерал'<br>
+        "Рядок-літерал"<br>
+        '''Це рядок-літерал, який<br>
+        розташовується у кількох рядках'''<br>
+        """Це також рядок-літерал, який<br>
+        розташовується у кількох рядках"""
+    </div>
+    <h3>Створення рядків</h3>
+    <p>Існує кілька способів створення списків. Розглянемо їх
+        <ul>
+            <li>Створення рядка за допомогою літерала.
+                <div class="code">
+                    empty_string = "" # Порожній рядок<br><br>
+                    symbol = "a" # Рядок, що складається з одного елементу.<br><br>
+                    few_lines = '''Рядки дуже потужний механізм<br>
+                    обробки текстів.'''
+                </div>
+            </li>
+            <li>
+                Створення рядка за допомогою перетворення у рядок використовуючи
+                функцію str.
+                <div class="code">
+                    >>> s = str(12345)<br>
+                    >>> print(s)<br>
+                    <b>'12345'</b>
+                </div>
+            </li>
+        </ul>
+    </p>
+    <p>Робота з рядком</p>
+    <p>Фактично рядок – це кортеж символів, тому робота з рядком дуже подібна
+        до роботи з кортежом. Отже,
+        <ul>
+            <li>до символів рядка можна звертатися за їхніми індексами;</li>
+            <li>всі символи рядка можна послідовно перебрати використовуючи
+                цикл по колекції for;</li>
+            <li>для рядка можна брати зріз;</li>
+            <li>інші операції, що визначені для кортежів.</li>
+        </ul>
+    </p>
+    <p>Підсумуємо у таблиці операції для рядків успадковані від кортежів</p>
+    <div class="table">
+        <p> Операції для рядків успадковані від кортежів</p>
+        <table>
+            <tr>
+                <td>s[i]</td><td>i-й символ рядка s Аналогічно до кортежів, i може бути<br>
+                від’ємним, тоді така операція повертає (-i) символ з
+                рахуючи з кінця рядка.
+            </td>
+            </tr>
+            <tr>
+                <td>s[i:j]</td><td>Зріз з s від i до j (підрядок, що починається з i–го
+                символа та закінчується j-1-м символом)</td>
+            </tr>
+            <tr>
+                <td>s[i:j:k] </td><td>Зріз з s від i до j з кроком k</td>
+            </tr>
+            <tr>
+                <td>len(s) </td><td>довжина s</td>
+            </tr>
+            <tr>
+                <td>min(s) </td><td>Найменший символ рядка s</td>
+            </tr>
+            <tr>
+                <td>max(s)</td><td>Найбільший символ рядка s</td>
+            </tr>
+        </table>
+    </div>
+    <div class="code">
+        >>> s = "Python"<br>
+        >>> s[2]<br>
+        <b>'t'</b>
+        >>> for c in s:<br>
+        print(c)<br>
+        <b>P</b><br>
+        <b>y</b><br>
+        <b>t</b><br>
+        <b>h</b><br>
+        <b>o</b><br>
+        <b>n</b><br>
+        >>> s[2:]<br>
+        <b>'thon'</b><br>
+        >>> s[::-1]<br>
+        <b>'nohtyP'</b><br>
+        >>> len(s)<br>
+        <b>6</b><br>
+        >>> max(s)<br>
+        <b>'y'</b>
+    </div>
+    <p>Проте, на відміну від кортежів, для рядків визначено інструкцію input
+        введення рядка з клавіатури, відомої нам з попередніх тем</p>
+    <div class="code">
+        s = input(prompt)
+    </div>
+    <p>де s – змінна-рядок, у яку буде записано результат введення з клавіатури,
+        prompt – рядок підказка, яку буде виведено на екран під час очікування
+        введення даних з клавіатури.</p>
+    <a onclick="checkLink('ch5', 0)" href="1.html" style="font-size: 20px;">Назад. Символи та таблиці кодування</a>
+    <a onclick="checkLink('ch5', 2)" href="3.html" style="font-size: 20px; float: right">Вперед. Форматування рядків</a>
+</div>
+
+</body>
+</html>

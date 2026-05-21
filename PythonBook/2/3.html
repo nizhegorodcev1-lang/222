@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Розгалуження</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../twoCols.css">
+    <script src="../func.js"></script>
+</head>
+<body style="height: 100%;">
+<header>
+    <h1><a href="../index.html"><img src="../images/python.svg" width="48" style="vertical-align: middle; padding-right: 15px; padding-bottom: 5px;">Python</a></h1>
+</header>
+<div id="sidebar">
+    <ul class="navigation">
+        <li style="padding-left: 40px"><a onclick="checkLink('base', 0)" href="../base/base.html">Базові поняття програмування</a></li>
+        <li class="chapters">
+            <a  href="#ch1" onclick="view('ch1'); return false">Лінійні програми</a>
+            <ul id="ch1" style="display: none">
+                <li><a onclick="checkLink('ch1', 0)" href="../1/1.html">Перша програма на Python</a></li>
+                <li><a onclick="checkLink('ch1', 1)" href="../1/2.html">Синтаксис</a></li>
+                <li><a onclick="checkLink('ch1', 2)" href="../1/3.html">Основні найпростіші команди</a></li>
+                <li><a onclick="checkLink('ch1', 3)" href="../1/4.html">Числові типи даних</a></li>
+                <li><a onclick="checkLink('ch1', 4)" href="../1/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch2" onclick="view('ch2'); return false">Розгалужені програми</a>
+            <ul id="ch2" style="display: none">
+                <li><a onclick="checkLink('ch2', 0)" href="../2/1.html">Основи алгебри висловлень</a></li>
+                <li><a onclick="checkLink('ch2', 1)" href="../2/2.html">Умови</a></li>
+                <li><a onclick="checkLink('ch2', 2)" href="../2/3.html">Розгалуження</a></li>
+                <li><a onclick="checkLink('ch2', 3)" href="../2/4.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch3" onclick="view('ch3'); return false">Циклічні програми</a>
+            <ul id="ch3" style="display: none">
+                <li><a onclick="checkLink('ch3', 0)" href="../3/1.html">Цикл з умовою продовження</a></li>
+                <li><a onclick="checkLink('ch3', 1)" href="../3/2.html">Цикл по колекції</a></li>
+                <li><a onclick="checkLink('ch3', 2)" href="../3/3.html">Переривання та продовження циклів</a></li>
+                <li><a onclick="checkLink('ch3', 3)" href="../3/4.html">Рекурентні співвідношення</a></li>
+                <li><a onclick="checkLink('ch3', 4)" href="../3/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch4" onclick="view('ch4'); return false">Списки та кортежі</a>
+            <ul id="ch4" style="display: none">
+                <li><a onclick="checkLink('ch4', 0)" href="../4/1.html">Списки</a></li>
+                <li><a onclick="checkLink('ch4', 1)" href="../4/2.html">Кортежі</a></li>
+                <li><a onclick="checkLink('ch4', 2)" href="../4/3.html">Пакування колекцій</a></li>
+                <li><a onclick="checkLink('ch4', 3)" href="../4/4.html">Генератор-вирази для послідовностей</a></li>
+                <li><a onclick="checkLink('ch4', 4)" href="../4/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch5" onclick="view('ch5'); return false">Символи та рядки</a>
+            <ul id="ch5" style="display: none">
+                <li><a onclick="checkLink('ch5', 0)" href="../5/1.html">Символи та таблиці кодування</a></li>
+                <li><a onclick="checkLink('ch5', 1)" href="../5/2.html">Рядки</a></li>
+                <li><a onclick="checkLink('ch5', 2)" href="../5/3.html">Форматування рядків</a></li>
+                <li><a onclick="checkLink('ch5', 3)" href="../5/4.html">Задачі</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<div id="content">
+    <h2>Розгалуження</h2>
+    <div class="term">
+        Розгалуження – це конструкція мови програмування, що забезпечує
+        виконання визначеної команди (набору команд) у випадку виконання
+        деякої умови або виконання однієї з кількох команд (набору команд), в
+        залежності від значення деякої умови.
+    </div>
+    <p>Реалізація розгалуження у Python представлена кількома керуючими
+        конструкціями:
+        <ul>
+            <li>умовним оператором;</li>
+            <li>каскадним розгалуженням;</li>
+            <li>тернарним умовним оператором.</li>
+        </ul>
+    </p>
+    <h3>Умовний оператор</h3>
+    <p><b>Умовний оператор</b> дозволяє виконувати певний набір інструкцій у
+        випадку виконання деякої умови і інший набір інструкцій у випадку її
+        невиконання.</p>
+    <p>Умовний оператор має такий синтаксис:</p>
+    <div class="code">
+        if condition:<br>
+        <pre>    state1</pre>
+        else:<br>
+        <pre>    state2</pre>
+    </div>
+    <p>де condition називається умовою розгалуження, state1 та state2 –
+        альтернативами.</p>
+    <p>Правила роботи умовного оператора таке: інтерпретатор обчислює
+        значення умови condition і далі
+        <ul>
+            <li>якщо умова condition виконується, то виконується
+                інструкція (набір інструкцій) state1.</li>
+            <li>у іншому разі, якщо умова condition не виконується, то
+                виконується набір команд state2</li>
+        </ul>
+    </p>
+    <p>Інструкції state1 і state2 називаються гілками умовного
+        оператора.</p>
+    <div class="remark">
+        Команди state1 і state2 є вкладеними інструкціями для умовного
+        оператора. Тому, до них має застосовуватися форматування як для
+        вкладених інструкцій – відступ розміром 4 пробіли відносно
+        основної інструкції
+    </div>
+    <p><b>Приклад 2.3.</b> Знайти модуль дійсного числа x введеного з
+        клавіатури.</p>
+    <p><i>Розв'язок.</i>Для розв’язання задачі просто скористаємося означенням
+        модуля дійсного числа:</p>
+        <img style="display: block; margin: 0 auto;" src="http://latex.codecogs.com/gif.latex?|x| =\begin{cases}x, &amp; x \geq 0\\-x, &amp; x < 0\end{cases}">
+    <p>Таким чином програма буде мати такий вигляд:</p>
+    <div class="code">
+        x = float(input("x = ")) # Введення дійсного x<br>
+        if x >= 0:<br>
+        <pre>   abs_x = x</pre>
+        else:<br>
+        <pre>   abs_x = -x</pre>
+        print("|", x, "|= ", abs_x) # Виведення результату
+    </div>
+    <p>В умовному операторі блок else є необов’язковим. Тому, у ситуації,
+        коли виконання певної інструкції (набору інструкцій) необхідно провести
+        лише у випадку виконання деякої умови, то блок else опускають. При
+        цьому такий умовний оператор називають <b>умовним оператором з однією гілкою:</b></p>
+    <div class="code">
+        if condition:<br>
+        <pre>   state</pre>
+    </div>
+    <p>Виконання умовного оператора з однією гілкою буде полягати у
+        такому: інструкція state виконується лише у випадку виконання умови
+        condition. У зв’язку з цим, умовний оператор з однією гілкою інколи
+        називають <b>захищеною інструкцією.</b></p>
+    <p><b>Приклад 2.4.</b> Знайти модуль дійсного числа x введеного з
+        клавіатури.</p>
+    <p><i>Розв’язок.</i> Скористаємося захищеною інструкцією у такому вигляді:
+        якщо введене з клавіатури число є від’ємним, то поміняємо його знак на
+        протилежний</p>
+    <div class="code">
+        x = float(input("x = ")) # Введення x<br>
+        abs_x = x<br>
+        if x < 0: # Якщо х – від’ємний<br>
+        <pre>   abs_x = -x # Міняємо знак х</pre>
+        print("|", x, "|= ", abs_x) # Виведення результату
+    </div>
+    <p>Приклад 2.5. Скласти програму для знаходження найбільшого з
+        трьох значень, введених з клавіатури.</p>
+    <p><i>Розв’язок.</i> Нехай max(… ) визначає найбільше серед чисел, що
+        стоять у дужках. Тоді легко бачити, що max(𝑥, 𝑦, 𝑧) = max(𝑚𝑎𝑥(𝑥, 𝑦), 𝑧).
+        Тому у програмі спочатку визначимо більше зі значень 𝑥 та 𝑦, а вже
+        потім – найбільше серед трьох чисел.</p>
+    <div class="code">
+        x = float(input("x = "))<br>
+        y = float(input("y = "))<br>
+        z = float(input("x = "))<br>
+        # Визначаємо більше серед чисел x та y<br>
+        if x < y:<br>
+        <pre>   max = y</pre>
+        else:<br>
+        <pre>   max = x</pre>
+        # Визначаємо більше серед чисел max(x,y) та z.<br>
+        if max < z:<br>
+        <pre>   max = z</pre>
+        print("max(", x, y, z, ")= ", max)
+    </div>
+    <h3>Каскадне розгалуження</h3>
+    <p>Крім звичайного умовного оператора у Python є ще оператор
+        <b>каскадного (множинного) розгалуження.</b> Каскадне розгалуження
+        дозволяє виконати певний набір інструкцій у випадку виконання однієї
+        серед кількох умов.</p>
+    <p>Синтаксис каскадного розгалуження:</p>
+    <div class="code">
+        if condition1:<br>
+        <pre>   state1</pre>
+        elif condition2:<br>
+        <pre>   state2</pre>
+        …<br>
+        elif condition_N:<br>
+        <pre>   state_N</pre>
+        else:<br>
+        <pre>   state_else</pre>
+    </div>
+    <p>Каскадне розгалуження виконується таким чином: інтерпретатор
+        обчислює умову condition1 і якщо вона виконується то інтерпретатор
+        виконує блок інструкцій state1. Якщо умова condition1 не
+        виконується, то інтерпретатор переходить до блоку elif і обчислює
+        умову condition2. Якщо умова condition2 виконується то виконує
+        блок інструкцій state2, а якщо ні, то переходить до наступного блоку
+        elif і т.д. Якщо жодна з умов condition1, …, condition_N не є
+        істиною, то інтерпретатор виконує блок інструкцій state_else.</p>
+    <p>З точки зору Python (та й будь-якої іншої мови програмування),
+        каскадне розгалуження є послідовністю вкладених розгалужень. Саме
+        це і породило назву для цього оператора. Отже, вищенаведене
+        каскадне розгалуження рівносильне такому:</p>
+    <div class="code">
+        if condition1:<br>
+        <pre>   state1</pre>
+        else:<br>
+        <pre>   if condition2:</pre>
+        <pre>       state2</pre>
+        <pre>       …………………</pre>
+        <pre>           else:</pre>
+        <pre>               if condition_N:</pre>
+        <pre>                   state_N</pre>
+        <pre>               else:</pre>
+        <pre>                   state_else</pre>
+    </div>
+    <p><b>Приклад 2.6.</b> Для введеної з клавіатури точки 𝑥 знайти значення
+        функції</p>
+    <img style="display: block; margin: 0 auto" src="http://latex.codecogs.com/gif.latex?f(x) =\begin{cases}-x^2 + 1, &amp; x < -1\\0, &amp; |x| \leq 1\\x^2 - 1, &amp; x > 1\end{cases}">
+    <p><i>Розв’язок.</i> Скористаємося каскадним розгалуженням:</p>
+    <div class="code">
+        x = float(input("x = "))<br>
+        if x < -1:<br>
+        <pre>   f = -x ** 2 + 1</pre>
+        elif abs(x) <= 1:<br>
+        <pre>   f = 0</pre>
+        else:<br>
+        <pre>   f = x ** 2 - 1</pre>
+        print("f(", x, ")= ", f)
+    </div>
+    <h3>Тернарний умовний оператор</h3>
+    <p>Тернарний умовний оператор (умовний вираз), це операція, що
+        повертає одне з двох значень залежно від істинності чи хибності
+        заданої умови. Його синтаксис такий:</p>
+    <div class="code">
+        expresion1 if condition else expresion2
+    </div>
+    <p>де condition – умова, expresion1 та expresion2 – деякі вирази
+        (значення яких можуть бути присвоєні змінній). Оператор повертає
+        значення виразу expresion1, якщо умова condition виконується і
+        expresion2 у іншому разі.</p>
+    <p>Отже, згідно з визначенням тернарного оператора, інструкція</p>
+    <div class="code">
+        result = expresion1 if condition else expresion2
+    </div>
+    <p>рівносильна такому розгалуженню</p>
+    <div class="code">
+        if condition:<br>
+        <pre>   result = expresion1</pre>
+        else:<br>
+        <pre>   result = expresion2</pre>
+    </div>
+    <p>Використання тернарного умовного оператора дозволяє
+        компактніше записувати програмний код</p>
+    <p>Приклад 2.7. Знайти модуль дійсного числа x введеного з
+        клавіатури.</p>
+    <p><i>Розв’язок.</i> Скористаємося тернарним умовним оператором:</p>
+    <div class="code">
+        x = float(input("x = "))<br>
+        abs_x = x if x >= 0 else -x<br>
+        print("|", x, "|= ", abs_x)<br>
+    </div>
+    <p><b>Приклад 2.8.</b> Знайти більше з двох значень, введених із клавіатури</p>
+    <p><i>Розв'язок</i></p>
+    <div class="code">
+        x = float(input("x = "))<br>
+        y = float(input("y = "))<br>
+        max2 = x if x > y else y<br>
+        print("max(", x, y, ")= ", max2)<br>
+    </div>
+    <a onclick="checkLink('ch2', 1)" href="2.html" style="font-size: 20px;">Назад. Умови</a>
+    <a onclick="checkLink('ch2', 3)" href="4.html" style="font-size: 20px; float: right">Вперед. Задачі</a>
+</div>
+
+</body>
+</html>

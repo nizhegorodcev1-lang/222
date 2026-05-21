@@ -1,0 +1,32 @@
+.loadbar{
+    width:50px;
+    height:300px;
+    background-color:#fff;
+    border:1px solid #ccc;
+    position:relative;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.bar{
+    width:100%;
+    display:block;
+    font-size:12px;
+    background-color:#444444;
+    color:#fff;
+    position:absolute;
+    bottom:0;
+    border-radius: 8px;
+}
+
+.progress{
+    display: inline-block;
+    padding-right: 50px;
+    padding-top: 5px;
+    padding-bottom: 20px;
+    margin: 0  auto;
+}
+
+span{
+    font-size: 24px;
+}

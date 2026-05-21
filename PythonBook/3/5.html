@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" style="height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <title>Задачі</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../twoCols.css">
+    <script src="../func.js"></script>
+</head>
+<body style="height: 100%;">
+<header>
+    <h1><a href="../index.html"><img src="../images/python.svg" width="48" style="vertical-align: middle; padding-right: 15px; padding-bottom: 5px;">Python</a></h1>
+</header>
+<div id="sidebar">
+    <ul class="navigation">
+        <li style="padding-left: 40px"><a onclick="checkLink('base', 0)" href="../base/base.html">Базові поняття програмування</a></li>
+        <li class="chapters">
+            <a  href="#ch1" onclick="view('ch1'); return false">Лінійні програми</a>
+            <ul id="ch1" style="display: none">
+                <li><a onclick="checkLink('ch1', 0)" href="../1/1.html">Перша програма на Python</a></li>
+                <li><a onclick="checkLink('ch1', 1)" href="../1/2.html">Синтаксис</a></li>
+                <li><a onclick="checkLink('ch1', 2)" href="../1/3.html">Основні найпростіші команди</a></li>
+                <li><a onclick="checkLink('ch1', 3)" href="../1/4.html">Числові типи даних</a></li>
+                <li><a onclick="checkLink('ch1', 4)" href="../1/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch2" onclick="view('ch2'); return false">Розгалужені програми</a>
+            <ul id="ch2" style="display: none">
+                <li><a onclick="checkLink('ch2', 0)" href="../2/1.html">Основи алгебри висловлень</a></li>
+                <li><a onclick="checkLink('ch2', 1)" href="../2/2.html">Умови</a></li>
+                <li><a onclick="checkLink('ch2', 2)" href="../2/3.html">Розгалуження</a></li>
+                <li><a onclick="checkLink('ch2', 3)" href="../2/4.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch3" onclick="view('ch3'); return false">Циклічні програми</a>
+            <ul id="ch3" style="display: none">
+                <li><a onclick="checkLink('ch3', 0)" href="../3/1.html">Цикл з умовою продовження</a></li>
+                <li><a onclick="checkLink('ch3', 1)" href="../3/2.html">Цикл по колекції</a></li>
+                <li><a onclick="checkLink('ch3', 2)" href="../3/3.html">Переривання та продовження циклів</a></li>
+                <li><a onclick="checkLink('ch3', 3)" href="../3/4.html">Рекурентні співвідношення</a></li>
+                <li><a onclick="checkLink('ch3', 4)" href="../3/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch4" onclick="view('ch4'); return false">Списки та кортежі</a>
+            <ul id="ch4" style="display: none">
+                <li><a onclick="checkLink('ch4', 0)" href="../4/1.html">Списки</a></li>
+                <li><a onclick="checkLink('ch4', 1)" href="../4/2.html">Кортежі</a></li>
+                <li><a onclick="checkLink('ch4', 2)" href="../4/3.html">Пакування колекцій</a></li>
+                <li><a onclick="checkLink('ch4', 3)" href="../4/4.html">Генератор-вирази для послідовностей</a></li>
+                <li><a onclick="checkLink('ch4', 4)" href="../4/5.html">Задачі</a></li>
+            </ul>
+        </li>
+        <li class="chapters">
+            <a href="#ch5" onclick="view('ch5'); return false">Символи та рядки</a>
+            <ul id="ch5" style="display: none">
+                <li><a onclick="checkLink('ch5', 0)" href="../5/1.html">Символи та таблиці кодування</a></li>
+                <li><a onclick="checkLink('ch5', 1)" href="../5/2.html">Рядки</a></li>
+                <li><a onclick="checkLink('ch5', 2)" href="../5/3.html">Форматування рядків</a></li>
+                <li><a onclick="checkLink('ch5', 3)" href="../5/4.html">Задачі</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+<div id="content">
+    <h2>Задачі</h2>
+    <p><b>3.1.</b> Вивести на екран таблицю множення на 5.</p>
+    <p><b>3.2.</b> Написати програму для обчислення добутку двох натуральних чисел,
+        використовуючи лише операцію додавання.</p>
+    <p><b>3.3.</b> Задано натуральні числа 𝑛 і 𝑝 та цілі числа 𝑎1, ..., 𝑎𝑛. Скласти
+        програму обчислення добутку членів послідовності, кратних 𝑝.</p>
+    <p><b>3.4.</b> Натуральне число називається паліндромом, якщо його запис
+        читається однаково зліва направо і справа наліво (наприклад, 1, 393, 4884).
+        Скласти програму, що визначає, чи є задане натуральне число 𝑛 паліндромом.</p>
+    <a onclick="checkLink('ch3', 3)" href="3.html" style="font-size: 20px;">Назад. Рекурентні співвідношення</a>
+    <a onclick="checkLink('ch4', 0)" href="../4/1.html" style="font-size: 20px; float: right">Вперед. Списки та кортежі. Списки</a>
+</div>
+
+</body>
+</html>

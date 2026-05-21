@@ -1,0 +1,23 @@
+#sidebar{
+    float: left;
+    width: 22%;
+    background: #99ffe6;
+    position: absolute;
+    bottom: 0;
+    top: 87px;
+}
+
+
+#sidebar .navigation{
+    font-size: 20px;
+}
+
+#sidebar .navigation ul{
+    font-size: 15px;
+}
+
+#content{
+    margin-left: 30%;
+    margin-right: 15%;
+    padding-bottom: 50px;
+}

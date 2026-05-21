@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Посібник Python</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="func.js"></script>
+
+
+<style>
+        /* Трохи стилів, щоб годинник був гарним і по центру */
+        #clock {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            text-align: center;
+            margin-top: 2%;
+            color: black; /* Можна змінити на red або yellow, як ми обговорювали */
+        }
+    </style>
+
+<style>
+        /* Стилі для краси */
+        body { font-family: sans-serif; text-align: center; margin-top: 5px; }
+        #display { font-size: 40px; margin-bottom: 10px; font-weight: bold; }
+        button { padding: 10px 20px; font-size: 18px; cursor: pointer; margin: 5px; }
+    </style>
+
+</head>
+<body>
+  
+  
+    <button onclick="start()">Старт</button>
+    <button onclick="stop()">Стоп</button>
+    <button onclick="reset()">Скинути</button>
+
+    <script>
+        let startTime;
+        let elapsedTime = 0;
+        let timerInterval;
+
+        function timeToString(time) {
+            let diffInHrs = time / 3600000;
+            let hh = Math.floor(diffInHrs);
+
+            let diffInMin = (diffInHrs - hh) * 60;
+            let mm = Math.floor(diffInMin);
+
+            let diffInSec = (diffInMin - mm) * 60;
+            let ss = Math.floor(diffInSec);
+
+            // Форматуємо, щоб завжди було дві цифри (наприклад, 01 замість 1)
+            let formattedHH = hh.toString().padStart(2, "0");
+            let formattedMM = mm.toString().padStart(2, "0");
+            let formattedSS = ss.toString().padStart(2, "0");
+
+            return `${formattedHH}:${formattedMM}:${formattedSS}`;
+        }
+
+        function print(txt) {
+            document.getElementById("display").innerHTML = txt;
+        }
+
+        function start() {
+            if (timerInterval) return; // Щоб не запускати кілька таймерів одночасно
+            startTime = Date.now() - elapsedTime;
+            timerInterval = setInterval(function() {
+                elapsedTime = Date.now() - startTime;
+                print(timeToString(elapsedTime));
+            }, 1000); // Оновлюємо кожну секунду
+        }
+
+        function stop() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function reset() {
+            stop();
+            elapsedTime = 0;
+            print("00:00:00");
+        }
+    </script>
+
+
+
+
+   <style>
+        .meet-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #ffffff;
+            color: #3c4043;
+            border: 1px solid #dadce0;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-family: 'Google Sans', Arial, sans-serif;
+            text-decoration: none;
+            font-weight: 100;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3);
+            transition: box-shadow 0.1s;
+        }
+        .meet-btn:hover {
+            background-color: #f8f9fa;
+            box-shadow: 0 1px 3px 1px rgba(60,64,67,0.15);
+        }
+        .icon {
+            width: 4px;
+            margin-right: 5px;
+        }
+    </style>
+
+
+
+<header>
+        <h1><a href="index.html"><img src="images/python.svg" width="48" style="vertical-align: middle; padding-right: 15px; padding-bottom: 5px;">Python</a></h1>
+    </header>
+    <div style="margin-left: 25%; margin-right: 25%;">
+
+    
+   <h2><img src="book2.png" width=120px height=150px" align=center></h2>
+
+
+   <h2><font color="black">МИКОЛА- репетитор з математики, інформатики, викладач університету,кандидат наук</font><h2>
+    <h2><font color="red">вартість послуги репетитора - 500 грн/год.</font><h2>
+       
+ <div id="display">00:00:00</div>
+
+
+ <div style="text-align: center; margin-top: 50px;">
+        <h2><font color="black">Приєднатися до відеозв'язку</font></h2>
+        <!-- Замініть посилання нижче на посилання вашої зустрічі -->
+        <a href="https://meet.google.com" target="_blank" class="meet-btn">
+            <img src="https://www.gstatic.com" class="icon" alt="Meet">
+            Увійти в Google Meet
+        </a>
+
+        <h2>Web-заняття з мови програмування Python</h2>
+        <p>Репетиторські заняття призначені для практичного опанування програмування із застосуванням мови Python під керівництвом репетитора.
+           Він охоплює основні розділи структурного програмування, що викладаються у вищих навчальних закладах для студентів математичних,
+           природничих та інженерних спеціальностей.</p>
+        <p>Репетиторські заняття складаються з 5 основних параграфів. Кожен параграф присвячений конкретній темі структурного програмування,
+           супроводжується теоретичним матеріалом у обсязі, достатньому для розв'язання задач, містить приклади розв'язання типових задач і перелік задач для самостійної роботи.
+           Ці репетиторські заняття основано на посібнику Креневича А. П. "Python у прикладах і задачах. Частина 1. Структурне програмування."</p>
+        <ul class="navigation">
+            <li style="text-align: center"><a href="progress/progress.html" style="font-size: 35px; margin-right: 20px">Загальний прогрес</a></li>
+            <li style="padding-left: 40px"><a onclick="checkLink('base', 0)" href="base/base.html">Базові поняття програмування</a><input onclick="checkBox('base', 0)" id="base" type="checkbox"></li>
+            <li class="chapters">
+                <a  href="#ch1" onclick="view('ch1'); return false">Лінійні програми</a><input disabled type="checkbox">
+                <ul id="ch1" style="display: none">
+                    <li><a onclick="checkLink('ch1', 0)" href="1/1.html">Перша програма на Python</a><input onclick="checkBox('ch1', 0)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch1', 1)" href="1/2.html">Синтаксис</a><input onclick="checkBox('ch1', 1)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch1', 2)" href="1/3.html">Основні найпростіші команди</a><input onclick="checkBox('ch1', 2)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch1', 3)" href="1/4.html">Числові типи даних</a><input onclick="checkBox('ch1', 3)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch1', 4)" href="1/5.html">Задачі</a><input onclick="checkBox('ch1', 4)" type="checkbox"></li>
+                </ul>
+            </li>
+            <li class="chapters">
+                <a href="#ch2" onclick="view('ch2'); return false">Розгалужені програми</a><input disabled type="checkbox">
+                <ul id="ch2" style="display: none">
+                    <li><a onclick="checkLink('ch2', 0)" href="2/1.html">Основи алгебри висловлень</a><input onclick="checkBox('ch2', 0)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch2', 1)" href="2/2.html">Умови</a><input onclick="checkBox('ch2', 1)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch2', 2)" href="2/3.html">Розгалуження</a><input onclick="checkBox('ch2', 2)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch2', 3)" href="2/4.html">Задачі</a><input onclick="checkBox('ch2', 3)" type="checkbox"></li>
+                </ul>
+            </li>
+            <li class="chapters">
+                <a href="#ch3" onclick="view('ch3'); return false">Циклічні програми</a><input disabled type="checkbox">
+                <ul id="ch3" style="display: none">
+                    <li><a onclick="checkLink('ch3', 0)" href="3/1.html">Цикл з умовою продовження</a><input onclick="checkBox('ch3', 0)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch3', 1)" href="3/2.html">Цикл по колекції</a><input onclick="checkBox('ch3', 1)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch3', 2)" href="3/3.html">Переривання та продовження циклів</a><input onclick="checkBox('ch3', 2)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch3', 3)" href="3/4.html">Рекурентні співвідношення</a><input onclick="checkBox('ch3', 3)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch3', 4)" href="3/5.html">Задачі</a><input onclick="checkBox('ch3', 4)" type="checkbox"></li>
+                </ul>
+            </li>
+            <li class="chapters">
+                <a href="#ch4" onclick="view('ch4'); return false">Списки та кортежі</a><input disabled type="checkbox">
+                <ul id="ch4" style="display: none">
+                    <li><a onclick="checkLink('ch4', 0)" href="4/1.html">Списки</a><input onclick="checkBox('ch4', 0)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch4', 1)" href="4/2.html">Кортежі</a><input onclick="checkBox('ch4', 1)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch4', 2)" href="4/3.html">Пакування колекцій</a><input onclick="checkBox('ch4', 2)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch4', 3)" href="4/4.html">Генератор-вирази для послідовностей</a><input onclick="checkBox('ch4', 3)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch4', 4)" href="4/5.html">Задачі</a><input onclick="checkBox('ch4', 4)" type="checkbox"></li>
+                </ul>
+            </li>
+            <li class="chapters">
+                <a href="#ch5" onclick="view('ch5'); return false">Символи та рядки</a><input disabled type="checkbox">
+                <ul id="ch5" style="display: none">
+                    <li><a onclick="checkLink('ch5', 0)" href="5/1.html">Символи та таблиці кодування</a><input onclick="checkBox('ch5', 0)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch5', 1)" href="5/2.html">Рядки</a><input onclick="checkBox('ch5', 1)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch5', 2)" href="5/3.html">Форматування рядків</a><input onclick="checkBox('ch5', 2)" type="checkbox"></li>
+                    <li><a onclick="checkLink('ch5', 3)" href="5/4.html">Задачі</a><input onclick="checkBox('ch5', 3)" type="checkbox"></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <script src="cookieControl.js"></script>
+    <script>
+        checkTheme()
+    </script>
+</body>
+</html>
